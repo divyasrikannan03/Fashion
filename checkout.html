@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <h2>Fashion</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="cart.html">Back to Cart</a>
+  </nav>
+</header>
+
+
+
+<section style="padding:40px;">
+  <h2>Order Summary</h2>
+  <div id="summary"></div>
+  <button id="placeOrderBtn">Place Order</button>
+</section>
+
+<script src="js/state.js"></script>
+<script src="js/utils.js"></script>
+<script>
+  const cart = CartState.get();
+  const summary = document.getElementById("summary");
+  const totals = calculateTotals(cart);
+
+  summary.innerHTML = `
+    <p>Items: ${cart.length}</p>
+    <p>Total Payable: ${formatPrice(totals.total)}</p>
+  `;
+
+  document.getElementById("placeOrderBtn").addEventListener("click", () => {
+    CartState.clear();
+    document.body.innerHTML = "<h1 style='text-align:center'>Order Placed Successfully</h1>";
+  });
+</script>
+
+</body>
+</html>
